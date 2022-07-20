@@ -302,6 +302,7 @@ build:
 # 3回目ベンチ
 
 とりあえず、関数化だけしたので動くことだけ確認する。
+https://github.com/yuucu/isucon11-qualify/commit/e7c39d91fd6de78603de36da0d16e779aa481d77
 
 ??? なんかめちゃくちゃ上がったw
 
