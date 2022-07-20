@@ -123,3 +123,32 @@ mysqldumpslowの出力結果上の方の↓が気になったのでインデッ�
 ```
 ALTER TABLE isu_condition ADD INDEX jia_uu_ts_index (`jia_isu_uuid` DESC, `timestamp` DESC); 
 ```
+
+
+# ちなみに現状のMakefile
+
+```
+NOW=`date +%Y%m%d-%H%M%S`
+
+run:
+        make restart
+        cd bench && ./bench -all-addresses 127.0.0.11 -target 127.0.0.11:443 -tls -jia-service-url http://127.0.0.1:4999
+
+restart:
+        make restart_nginx
+        make restart_mysql
+
+restart_mysql:
+        sudo mv /var/log/mysql/mysql-slow.log /var/log/mysql/mysql-slow.log.${NOW}
+        sudo systemctl restart mysql
+
+restart_nginx:
+        sudo mv /var/log/nginx/access.log /var/log/nginx/access.log.${NOW}
+        sudo systemctl restart nginx
+
+alp:
+        sudo cat /var/log/nginx/access.log | alp ltsv -m "/api/condition/.*,/isu/.*,/api/isu/.*" --sort avg -r
+
+mysqldumpslow:
+        sudo mysqldumpslow -s t -t 10 /var/log/mysql/mysql-slow.log
+```
