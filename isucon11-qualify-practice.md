@@ -5,8 +5,7 @@
 
 ## もろもろgitへ入れる
 
-~~
-
+https://github.com/yuucu/isucon11-qualify
 
 ## alp導入
 
