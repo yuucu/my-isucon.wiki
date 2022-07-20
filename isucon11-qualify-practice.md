@@ -233,3 +233,7 @@ Count: 936  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=1.0 (922), Rows_examined
 Count: 1174  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=1.0 (1128), Rows_examined=0.1 (153), Rows_affected=0.0 (0), isucon[isucon]@localhost
   SELECT `image` FROM `isu` WHERE `jia_user_id` = 'S' AND `jia_isu_uuid` = 'S'
 ```
+
+## insert数気になる
+
+bulk出来そう -> ソースコード見てみる
