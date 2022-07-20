@@ -345,3 +345,14 @@ Count: 2250  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=3.0 (6685), Rows_examin
 ```
 
 characterがマスターっぽい...?ので/initでメモリに載せるやつやってみる
+
+
+# 6回目ベンチ
+
+やったが、やはりボトルネックではなさそうなので、自己満
+
+マスターかどうかもよく見てないので一旦実装はrevert
+
+https://github.com/yuucu/isucon11-qualify/compare/eb9a9fddc4f753f75fe4b3689fb115e1c8cfa173...55a7441abd3523bc9ea2941cf76163a1069d9143
+
+
