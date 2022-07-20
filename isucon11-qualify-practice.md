@@ -69,3 +69,43 @@ MariaDB [(none)]> show variables like 'slow%';
 | slow_query_log_file | /var/log/mysql/mysql-slow.log |
 +---------------------+-------------------------------+
 ```
+
+
+時間sortの10件だけ出してみる
+
+```
+sudo mysqldumpslow -s t -t 10 /var/log/mysql/mysql-slow.log
+```
+
+```
+Reading mysql slow query log from /var/log/mysql/mysql-slow.log
+Count: 2365  Time=0.13s (301s)  Lock=0.00s (0s)  Rows_sent=1.0 (2350), Rows_examined=41469.3 (98074954), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S' ORDER BY `timestamp` DESC LIMIT N
+
+Count: 1406  Time=0.04s (61s)  Lock=0.00s (0s)  Rows_sent=333.6 (469004), Rows_examined=15991.4 (22483934), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S' ORDER BY timestamp DESC
+
+Count: 7355  Time=0.01s (58s)  Lock=0.00s (0s)  Rows_sent=0.0 (0), Rows_examined=0.0 (0), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  COMMIT
+
+Count: 165377  Time=0.00s (27s)  Lock=0.00s (0s)  Rows_sent=0.0 (0), Rows_examined=0.0 (0), Rows_affected=0.0 (0), 2users@localhost
+  #
+
+Count: 68430  Time=0.00s (17s)  Lock=0.00s (3s)  Rows_sent=0.0 (0), Rows_examined=0.0 (0), Rows_affected=1.0 (68430), isucon[isucon]@localhost
+  INSERT INTO `isu_condition`   (`jia_isu_uuid`, `timestamp`, `is_sitting`, `condition`, `message`)     VALUES ('S', 'S', N, 'S', 'S')
+
+Count: 98  Time=0.02s (2s)  Lock=0.00s (0s)  Rows_sent=108.6 (10645), Rows_examined=7734.0 (757935), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S'      AND `timestamp` < 'S'   ORDER BY `timestamp` DESC
+
+Count: 6906  Time=0.00s (1s)  Lock=0.00s (0s)  Rows_sent=1.0 (6906), Rows_examined=0.0 (221), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT COUNT(*) FROM `isu` WHERE `jia_isu_uuid` = 'S'
+
+Count: 39  Time=0.01s (0s)  Lock=0.00s (0s)  Rows_sent=128.3 (5004), Rows_examined=5703.6 (222442), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S' ORDER BY `timestamp` ASC
+
+Count: 575  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=2.4 (1406), Rows_examined=16.5 (9493), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu` WHERE `character` = 'S'
+
+Count: 24  Time=0.01s (0s)  Lock=0.00s (0s)  Rows_sent=2.2 (53), Rows_examined=4357.8 (104587), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S'      AND `timestamp` < 'S'   AND 'S' <= `timestamp`  ORDER BY `timestamp` DESC
+```
