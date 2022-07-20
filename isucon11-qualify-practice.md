@@ -322,3 +322,20 @@ https://github.com/yuucu/isucon11-qualify/compare/e7c39d91fd6de78603de36da0d16e7
 ```
 23:58:35.640985 score: 13622(13624 - 2) : pass
 ```
+
+
+# 5回目ベンチ
+
+このn+1つぶす
+https://github.com/yuucu/isucon11-qualify/commit/422753ad7595c31c4c1fa34eb7e34caa16300815
+
+```
+Count: 2250  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=3.0 (6685), Rows_examined=5.3 (11934), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu` WHERE `character` = 'S'
+```
+
+一発で行けた！嬉しい
+
+```
+00:19:31.027662 score: 14476(14478 - 2) : pass 
+```
