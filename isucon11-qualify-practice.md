@@ -312,11 +312,13 @@ https://github.com/yuucu/isucon11-qualify/commit/e7c39d91fd6de78603de36da0d16e77
 23:27:34.905377 <=== sendResult finish
 ```
 
-## bulk
 
-https://github.com/yuucu/isucon11-qualify/commit/375c671d81e112501fbf2509f0a2cb6b52cd1dd2
+# ４回目メンチ
 
-...忘れていた
+bulk対応した
 
-https://github.com/yuucu/isucon11-qualify/commit/5e2c9753e43f73eb8a6b3ddc6b4f39f286cf002d
+https://github.com/yuucu/isucon11-qualify/compare/e7c39d91fd6de78603de36da0d16e779aa481d77...3f8920ca29a377da893c12c24d6e7ea47917db43
 
+```
+23:58:35.640985 score: 13622(13624 - 2) : pass
+```
