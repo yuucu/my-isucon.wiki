@@ -297,3 +297,16 @@ Makefileにもこいつを追記する
 build:
         cd webapp/go && go build -o isucondition && sudo systemctl restart isucondition.go.service
 ```
+
+
+# 3回目ベンチ
+
+とりあえず、関数化だけしたので動くことだけ確認する。
+
+??? なんかめちゃくちゃ上がったw
+
+```
+23:27:34.905357 score: 8233(8236 - 3) : pass
+23:27:34.905368 deduction: 0 / timeout: 33
+23:27:34.905377 <=== sendResult finish
+```
