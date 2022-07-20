@@ -356,3 +356,33 @@ characterがマスターっぽい...?ので/initでメモリに載せるやつ�
 https://github.com/yuucu/isucon11-qualify/compare/eb9a9fddc4f753f75fe4b3689fb115e1c8cfa173...55a7441abd3523bc9ea2941cf76163a1069d9143
 
 
+# 7回目ベンチ
+
+下のようなふざけたコードを見つけたのでlimitつける
+
+
+
+```
+  isuLastCondition := conditions[0]
+
+```
+
+https://github.com/yuucu/isucon11-qualify/commit/b4c54e57b578b9912e9de68806abccab9b58edd0
+
+```
+01:02:06.098797 score: 18164(18166 - 2) : pass   
+```
+
+
+# 8回目
+
+systemctlのログ見ていると、かなりログ量多そうなので、あんまり見てないし削ってみる
+
+```
+journalctl -u isucondition.go.service 
+```
+
+
+```
+01:06:43.518799 score: 21848(21850 - 2) : pass  
+```
