@@ -8,7 +8,7 @@
 ~~
 
 
-# alp導入
+## alp導入
 
 alpのインストールとnginxへのログフォーマットの設定
 
@@ -46,7 +46,7 @@ cat /var/log/nginx/access.log | alp ltsv -m "/api/condition/.*,/isu/.*,/api/isu/
 ```
 
 
-# mysqlのslow log設定
+## mysqlのslow log設定
 
 設定場所確認
 ```
@@ -110,7 +110,7 @@ Count: 24  Time=0.01s (0s)  Lock=0.00s (0s)  Rows_sent=2.2 (53), Rows_examined=4
   SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S'      AND `timestamp` < 'S'   AND 'S' <= `timestamp`  ORDER BY `timestamp` DESC
 ```
 
-# インデックス貼ってみる
+## インデックス貼ってみる
 
 mysqldumpslowの出力結果上の方の↓が気になったのでインデックスを貼ってみる。
 
@@ -125,7 +125,7 @@ ALTER TABLE isu_condition ADD INDEX jia_uu_ts_index (`jia_isu_uuid` DESC, `times
 ```
 
 
-# ちなみに現状のMakefile
+## ちなみに現状のMakefile
 
 ```
 NOW=`date +%Y%m%d-%H%M%S`
@@ -151,4 +151,80 @@ alp:
 
 mysqldumpslow:
         sudo mysqldumpslow -s t -t 10 /var/log/mysql/mysql-slow.log
+```
+
+
+# 2回目ベンチ
+
+上がってる！
+
+```
+score: 6339(6342 - 3) : pass
+```
+
+## alp
+
+```
+sudo cat /var/log/nginx/access.log | alp ltsv -m "/api/condition/.*,/isu/.*,/api/isu/.*" --sort avg -r
++-------+-----+-------+-----+------+-----+--------+------------------------------+-------+-------+---------+-------+-------+-------+-------+--------+-----------+------------+--------------+------------+
+| COUNT | 1XX |  2XX  | 3XX | 4XX  | 5XX | METHOD |             URI              |  MIN  |  MAX  |   SUM   |  AVG  |  P90  |  P95  |  P99  | STDDEV | MIN(BODY) | MAX(BODY)  |  SUM(BODY)   | AVG(BODY)  |
++-------+-----+-------+-----+------+-----+--------+------------------------------+-------+-------+---------+-------+-------+-------+-------+--------+-----------+------------+--------------+------------+
+| 59    | 0   | 9     | 0   | 50   | 0   | GET    | /api/trend                   | 0.032 | 1.020 | 52.454  | 0.889 | 1.008 | 1.012 | 1.020 | 0.271  | 0.000     | 4570.000   | 38672.000    | 655.458    |
+| 1     | 0   | 1     | 0   | 0    | 0   | POST   | /initialize                  | 0.452 | 0.452 | 0.452   | 0.452 | 0.452 | 0.452 | 0.452 | 0.000  | 23.000    | 23.000     | 23.000       | 23.000     |
+| 1175  | 0   | 1011  | 0   | 164  | 0   | GET    | /api/condition/.*            | 0.004 | 1.004 | 234.912 | 0.200 | 0.400 | 0.516 | 0.844 | 0.167  | 0.000     | 7183.000   | 5932061.000  | 5048.563   |
+| 194   | 0   | 171   | 0   | 23   | 0   | GET    | /api/isu                     | 0.004 | 0.808 | 32.775  | 0.169 | 0.368 | 0.444 | 0.732 | 0.150  | 3.000     | 4628.000   | 473577.000   | 2441.119   |
+| 1915  | 0   | 1644  | 12  | 259  | 0   | GET    | /isu/.*                      | 0.008 | 1.008 | 281.322 | 0.147 | 0.328 | 0.432 | 0.708 | 0.147  | 0.000     | 135259.000 | 30414009.000 | 15881.989  |
+| 55    | 0   | 51    | 0   | 4    | 0   | POST   | /api/isu                     | 0.004 | 0.200 | 5.936   | 0.108 | 0.176 | 0.188 | 0.200 | 0.046  | 15.000    | 154.000    | 7144.000     | 129.891    |
+| 57    | 0   | 31    | 0   | 26   | 0   | POST   | /api/signout                 | 0.004 | 1.004 | 3.835   | 0.067 | 0.204 | 0.331 | 1.004 | 0.152  | 21.000    | 21.000     | 525.000      | 9.211      |
+| 292   | 0   | 108   | 0   | 184  | 0   | POST   | /api/auth                    | 0.004 | 0.664 | 10.427  | 0.036 | 0.080 | 0.148 | 0.352 | 0.069  | 0.000     | 19.000     | 2116.000     | 7.247      |
+| 91    | 0   | 39    | 0   | 52   | 0   | GET    | /api/user/me                 | 0.000 | 0.356 | 1.968   | 0.022 | 0.052 | 0.100 | 0.356 | 0.045  | 21.000    | 45.000     | 2575.000     | 28.297     |
+| 69418 | 0   | 65119 | 0   | 4299 | 0   | POST   | /api/condition/.*            | 0.004 | 0.352 | 963.256 | 0.014 | 0.040 | 0.100 | 0.104 | 0.027  | 0.000     | 14.000     | 42.000       | 0.001      |
+| 61    | 0   | 61    | 0   | 0    | 0   | GET    | /assets/logo_orange.svg      | 0.004 | 0.048 | 0.356   | 0.006 | 0.012 | 0.016 | 0.048 | 0.008  | 3288.000  | 3288.000   | 200568.000   | 3288.000   |
+| 119   | 0   | 62    | 57  | 0    | 0   | GET    | /assets/vendor.ee7444dd.js   | 0.004 | 0.044 | 0.680   | 0.006 | 0.016 | 0.020 | 0.036 | 0.008  | 0.000     | 743417.000 | 46091854.000 | 387326.504 |
+| 119   | 0   | 62    | 57  | 0    | 0   | GET    | /assets/favicon.d0f5f504.svg | 0.000 | 0.020 | 0.568   | 0.005 | 0.016 | 0.016 | 0.020 | 0.005  | 0.000     | 592.000    | 36704.000    | 308.437    |
+| 126   | 0   | 101   | 25  | 0    | 0   | GET    | /                            | 0.000 | 0.044 | 0.528   | 0.004 | 0.012 | 0.012 | 0.020 | 0.006  | 0.000     | 528.000    | 53328.000    | 423.238    |
+| 119   | 0   | 62    | 57  | 0    | 0   | GET    | /assets/index.23dac98b.js    | 0.004 | 0.036 | 0.488   | 0.004 | 0.012 | 0.016 | 0.020 | 0.005  | 0.000     | 26667.000  | 1653354.000  | 13893.731  |
+| 119   | 0   | 62    | 57  | 0    | 0   | GET    | /assets/logo_white.svg       | 0.004 | 0.028 | 0.436   | 0.004 | 0.008 | 0.012 | 0.028 | 0.005  | 0.000     | 3285.000   | 203670.000   | 1711.513   |
+| 119   | 0   | 62    | 57  | 0    | 0   | GET    | /assets/index.144d8ca8.css   | 0.000 | 0.020 | 0.388   | 0.003 | 0.008 | 0.012 | 0.020 | 0.004  | 0.000     | 19066.000  | 1182092.000  | 9933.546   |
+| 3     | 0   | 1     | 2   | 0    | 0   | GET    | /register                    | 0.000 | 0.000 | 0.000   | 0.000 | 0.000 | 0.000 | 0.000 | 0.000  | 0.000     | 528.000    | 528.000      | 176.000    |
++-------+-----+-------+-----+------+-----+--------+------------------------------+-------+-------+---------+-------+-------+-------+-------+--------+-----------+------------+--------------+------------+
+```
+
+
+## mysqldumpslow
+
+```
+isucon@ip-172-31-1-90:~$ make mysqldumpslow
+sudo mysqldumpslow -s t -t 10 /var/log/mysql/mysql-slow.log
+
+Reading mysql slow query log from /var/log/mysql/mysql-slow.log
+Count: 7459  Time=0.01s (56s)  Lock=0.00s (0s)  Rows_sent=0.0 (0), Rows_examined=0.0 (0), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  COMMIT
+
+Count: 4268  Time=0.00s (18s)  Lock=0.00s (0s)  Rows_sent=314.9 (1343982), Rows_examined=312.4 (1333331), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S' ORDER BY timestamp DESC
+
+Count: 68406  Time=0.00s (16s)  Lock=0.00s (2s)  Rows_sent=0.0 (0), Rows_examined=0.0 (0), Rows_affected=1.0 (68406), isucon[isucon]@localhost
+  INSERT INTO `isu_condition`   (`jia_isu_uuid`, `timestamp`, `is_sitting`, `condition`, `message`)     VALUES ('S', 'S', N, 'S', 'S')
+
+Count: 179935  Time=0.00s (13s)  Lock=0.00s (0s)  Rows_sent=0.0 (0), Rows_examined=0.0 (0), Rows_affected=0.0 (0), 2users@localhost
+  #
+
+Count: 970  Time=0.00s (4s)  Lock=0.00s (0s)  Rows_sent=400.1 (388090), Rows_examined=400.1 (388090), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S'      AND `timestamp` < 'S'   ORDER BY `timestamp` DESC
+
+Count: 317  Time=0.01s (2s)  Lock=0.00s (0s)  Rows_sent=742.4 (235355), Rows_examined=741.3 (234989), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S' ORDER BY `timestamp` ASC
+
+Count: 6923  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=1.0 (6923), Rows_examined=0.0 (238), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT COUNT(*) FROM `isu` WHERE `jia_isu_uuid` = 'S'
+
+Count: 1475  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=2.9 (4268), Rows_examined=5.7 (8404), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu` WHERE `character` = 'S'
+
+Count: 936  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=1.0 (922), Rows_examined=1.0 (922), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S' ORDER BY `timestamp` DESC LIMIT N
+
+Count: 1174  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=1.0 (1128), Rows_examined=0.1 (153), Rows_affected=0.0 (0), isucon[isucon]@localhost
+  SELECT `image` FROM `isu` WHERE `jia_user_id` = 'S' AND `jia_isu_uuid` = 'S'
 ```
