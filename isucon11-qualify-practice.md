@@ -382,6 +382,7 @@ systemctlのログ見ていると、かなりログ量多そうなので、あ�
 journalctl -u isucondition.go.service 
 ```
 
+https://github.com/yuucu/isucon11-qualify/commit/cbb0dc5036b28f6d3e782201cef1c13b4cb8f1f4
 
 ```
 01:06:43.518799 score: 21848(21850 - 2) : pass  
