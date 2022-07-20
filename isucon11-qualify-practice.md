@@ -114,6 +114,8 @@ Count: 24  Time=0.01s (0s)  Lock=0.00s (0s)  Rows_sent=2.2 (53), Rows_examined=4
 
 mysqldumpslowの出力結果上の方の↓が気になったのでインデックスを貼ってみる。
 
+https://github.com/yuucu/isucon11-qualify/commit/a8335fd171347966fbe368cab74187d06eb66e9a
+
 ```
 `jia_isu_uuid` = 'S' ORDER BY `timestamp`
 ```
