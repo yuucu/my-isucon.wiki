@@ -55,10 +55,17 @@ mysql --help | grep my.cnf
 
 一応main.go見てmysql使っているのを確認。
 
-slowログ設定をして、再起動。
+slowログ設定をして、再起動。 
 
 slow queryがなっているかの確認
 
+
 ```
-show variables like 'slow%';
+MariaDB [(none)]> show variables like 'slow%';
++---------------------+-------------------------------+
+| Variable_name       | Value                         |
++---------------------+-------------------------------+
+| slow_query_log      | ON                            |
+| slow_query_log_file | /var/log/mysql/mysql-slow.log |
++---------------------+-------------------------------+
 ```
