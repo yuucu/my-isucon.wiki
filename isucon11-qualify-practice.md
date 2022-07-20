@@ -289,3 +289,11 @@ go.mod  go.sum  isucondition  main.go
 isucon@ip-172-31-1-90:~/webapp/go$ go build -o isucondition
 isucon@ip-172-31-1-90:~/webapp/go$
 ```
+
+
+Makefileにもこいつを追記する
+
+```
+build:
+        cd webapp/go && go build -o isucondition && sudo systemctl restart isucondition.go.service
+```
