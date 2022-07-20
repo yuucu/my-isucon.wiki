@@ -196,7 +196,7 @@ sudo cat /var/log/nginx/access.log | alp ltsv -m "/api/condition/.*,/isu/.*,/api
 
 ## mysqldumpslow
 
-上の方にあったクエリも時間下がっている
+上の方にあったクエリも時間下がっている & Rows_examined減っている
 
 ```
 isucon@ip-172-31-1-90:~$ make mysqldumpslow
