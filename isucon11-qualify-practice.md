@@ -387,3 +387,19 @@ https://github.com/yuucu/isucon11-qualify/commit/cbb0dc5036b28f6d3e782201cef1c13
 ```
 01:06:43.518799 score: 21848(21850 - 2) : pass  
 ```
+
+
+# 9回目のベンチ
+
+https://github.com/isucon/isucon11-qualify/blob/main/docs/manual.md#%E4%BB%AE%E6%83%B3%E6%99%82%E9%96%93%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%BD%93%E6%97%A5%E3%81%AE%E3%82%B0%E3%83%A9%E3%83%95%E3%81%AE%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%82%88%E3%82%8B%E5%8A%A0%E7%82%B9
+
+ここを読んでグラフのデータがtimestampで絞れそうなのがわかる
+
+indexもあるし、絞ってみる
+
+https://github.com/yuucu/isucon11-qualify/commit/ecfc53999d10167d043145dc7bcea1fc028cb287
+
+
+```
+01:31:28.949901 score: 22783(22788 - 5) : pass
+```
