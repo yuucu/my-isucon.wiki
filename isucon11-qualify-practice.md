@@ -238,3 +238,54 @@ Count: 1174  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=1.0 (1128), Rows_examin
 ## insert数気になる
 
 bulk出来そう -> ソースコード見てみる
+
+## ソースコード修正
+
+## ビルド・デプロイ
+
+今アプリケーションがどうやって動いているかを探す。
+
+```
+$ systemctl | grep go
+  isucondition.go.service                          loaded active running   isucondition.go
+```
+
+最近覚えた `systemctl cat`
+
+```
+isucon@ip-172-31-1-90:~/webapp/go$ systemctl cat isucondition.go.service
+# /etc/systemd/system/isucondition.go.service
+[Unit]
+Description=isucondition.go
+After=network.target mysql.service cloud-config.service
+
+[Service]
+WorkingDirectory=/home/isucon/webapp/go
+EnvironmentFile=/home/isucon/env.sh
+
+User=isucon
+Group=isucon
+ExecStart=/home/isucon/webapp/go/isucondition
+
+Restart   = always
+Type      = simple
+
+[Install]
+WantedBy=multi-user.target
+```
+
+
+ここの実行ファイルを置き換えればよさそう
+
+`ExecStart=/home/isucon/webapp/go/isucondition`
+
+そのままビルドしてみる。
+
+```
+isucon@ip-172-31-1-90:~/webapp/go$ which go
+/home/isucon/local/go/bin/go
+isucon@ip-172-31-1-90:~/webapp/go$ ls
+go.mod  go.sum  isucondition  main.go
+isucon@ip-172-31-1-90:~/webapp/go$ go build -o isucondition
+isucon@ip-172-31-1-90:~/webapp/go$
+```
