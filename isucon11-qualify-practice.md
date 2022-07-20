@@ -164,6 +164,9 @@ score: 6339(6342 - 3) : pass
 
 ## alp
 
+
+`/api/isu` が下がってそう
+
 ```
 sudo cat /var/log/nginx/access.log | alp ltsv -m "/api/condition/.*,/isu/.*,/api/isu/.*" --sort avg -r
 +-------+-----+-------+-----+------+-----+--------+------------------------------+-------+-------+---------+-------+-------+-------+-------+--------+-----------+------------+--------------+------------+
@@ -192,6 +195,8 @@ sudo cat /var/log/nginx/access.log | alp ltsv -m "/api/condition/.*,/isu/.*,/api
 
 
 ## mysqldumpslow
+
+上の方にあったクエリも時間下がっている
 
 ```
 isucon@ip-172-31-1-90:~$ make mysqldumpslow
