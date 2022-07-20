@@ -311,3 +311,12 @@ https://github.com/yuucu/isucon11-qualify/commit/e7c39d91fd6de78603de36da0d16e77
 23:27:34.905368 deduction: 0 / timeout: 33
 23:27:34.905377 <=== sendResult finish
 ```
+
+## bulk
+
+https://github.com/yuucu/isucon11-qualify/commit/375c671d81e112501fbf2509f0a2cb6b52cd1dd2
+
+...忘れていた
+
+https://github.com/yuucu/isucon11-qualify/commit/5e2c9753e43f73eb8a6b3ddc6b4f39f286cf002d
+
