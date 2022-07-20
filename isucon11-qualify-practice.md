@@ -343,3 +343,5 @@ Count: 2250  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=3.0 (6685), Rows_examin
 ```
 00:19:31.027662 score: 14476(14478 - 2) : pass 
 ```
+
+characterがマスターっぽい...?ので/initでメモリに載せるやつやってみる
