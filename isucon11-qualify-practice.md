@@ -109,3 +109,17 @@ Count: 575  Time=0.00s (0s)  Lock=0.00s (0s)  Rows_sent=2.4 (1406), Rows_examine
 Count: 24  Time=0.01s (0s)  Lock=0.00s (0s)  Rows_sent=2.2 (53), Rows_examined=4357.8 (104587), Rows_affected=0.0 (0), isucon[isucon]@localhost
   SELECT * FROM `isu_condition` WHERE `jia_isu_uuid` = 'S'      AND `timestamp` < 'S'   AND 'S' <= `timestamp`  ORDER BY `timestamp` DESC
 ```
+
+# インデックス貼ってみる
+
+mysqldumpslowの出力結果上の方の↓が気になったのでインデックスを貼ってみる。
+
+```
+`jia_isu_uuid` = 'S' ORDER BY `timestamp`
+```
+
+インデックス
+
+```
+ALTER TABLE isu_condition ADD INDEX jia_uu_ts_index (`jia_isu_uuid` DESC, `timestamp` DESC); 
+```
