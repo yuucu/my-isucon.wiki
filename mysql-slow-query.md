@@ -1,0 +1,22 @@
+
+
+# 設定ファイル場所確認
+
+```
+mysql --help | grep my.cnf
+```
+
+# slow query設定
+
+```
+[mysqld]
+slow_query_log      = 1
+slow_query_log_file = /tmp/slow.log
+long_query_time     = 1
+```
+
+# slow queryがなっているかの確認
+
+```
+show variables like 'slow%';
+```
