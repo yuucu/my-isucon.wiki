@@ -43,3 +43,10 @@ https://isucon.net/archives/55025156.html
 ```
 DROP INDEX $index_name ON $table_name;
 ```
+
+
+# explain
+
+```
+EXPLAIN select * from comments where post_id = 100 order by created_at desc limit 3;
+```
