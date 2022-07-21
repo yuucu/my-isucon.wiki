@@ -36,5 +36,4 @@ func preloadUsersIn(ids []int) (map[int]User, error) {
 	}
 	return users, nil
 }
-
 ```
