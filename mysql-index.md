@@ -50,3 +50,4 @@ DROP INDEX $index_name ON $table_name;
 ```
 EXPLAIN select * from comments where post_id = 100 order by created_at desc limit 3;
 ```
+
