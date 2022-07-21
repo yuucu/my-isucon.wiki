@@ -19,6 +19,13 @@ sudo yum install percona-toolkit
 
 ```
 cd /usr/local/bin
-sudo curl -LO percona.com/get/pt-query/digest
+sudo curl -LO percona.com/get/pt-query-digest
 sudo chmod +x pt-query-digest
+```
+
+
+# how to
+
+```
+pt-query-digest /var/log/mysql/mysql-slow.log
 ```
