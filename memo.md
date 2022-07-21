@@ -4,6 +4,10 @@
 
 ## 普通のindex
 
+```
+ALTER TABLE $table_name ADD INDEX $index_name($column_name);
+```
+
 
 ## 全文検索index
 
