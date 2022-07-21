@@ -6,9 +6,8 @@ https://github.com/tatsujin-web-performance/tatsujin-web-performance/blob/main/c
 
 ```
 func preloadUsersIn(ids []int) (map[int]User, error) {
-	// 結果をいれるmap(連想配列)を作成。キーはユーザーID
 	users := map[int]User{}
-	// ユーザーリストが空の場合
+
 	if len(ids) == 0 {
 		return users, nil
 	}
