@@ -36,3 +36,7 @@ func preloadUsersIn(ids []int) (map[int]User, error) {
 	return users, nil
 }
 ```
+
+
+# joinを含むやつ
+https://github.com/tatsujin-web-performance/tatsujin-web-performance/blob/main/chapter-5/list-16/main.go
