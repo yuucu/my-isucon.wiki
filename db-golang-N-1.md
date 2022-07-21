@@ -20,7 +20,7 @@ func preloadUsersIn(ids []int) (map[int]User, error) {
 		ids,
 	)
 	if err != nil {
-		log.Fatal(err)
+		return nil, err
 	}
 	us := []User{}
 	err = db.Select(
