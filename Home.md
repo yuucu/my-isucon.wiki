@@ -33,4 +33,4 @@ https://github.com/yuucu/my-isucon/wiki/db-golang-N-1
 
 # 便利ツール系
 
-https://github.com/yuucu/my-isucon/wiki/ER%E5%9B%B3%E6%8A%BD%E5%87%BA
+[ER図抽出](https://github.com/yuucu/my-isucon/wiki/ER%E5%9B%B3%E6%8A%BD%E5%87%BA)
