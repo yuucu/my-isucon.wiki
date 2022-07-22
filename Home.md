@@ -18,3 +18,11 @@ https://github.com/yuucu/my-isucon/wiki/mysql-pt-query-digest
 # makefile
 
 https://github.com/yuucu/my-isucon/wiki/Makefile
+
+
+# bench流してみる
+
+
+# index調査
+
+https://github.com/yuucu/my-isucon/wiki/mysql-index
