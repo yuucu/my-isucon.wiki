@@ -17,3 +17,4 @@ https://github.com/yuucu/my-isucon/wiki/mysql-pt-query-digest
 
 # makefile
 
+https://github.com/yuucu/my-isucon/wiki/Makefile
