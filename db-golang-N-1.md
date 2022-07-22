@@ -41,3 +41,20 @@ func preloadUsersIn(ids []int) (map[int]User, error) {
 
 # joinを含むやつ
 https://github.com/tatsujin-web-performance/tatsujin-web-performance/blob/main/chapter-5/list-16/main.go
+
+まずjoinを描く
+
+
+```
+select p.id, u.id from posts as p
+  inner join users as u
+    on p.user_id = u.id
+    where u.del_flg != 1
+    order by p.created_at desc
+    limit 20
+;
+
+```
+
+```
+```
