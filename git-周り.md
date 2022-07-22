@@ -3,7 +3,7 @@
 ```
 #!/bin/bash
 
-REPO="https://tmp.git"
+REPO="TODO"
 
 # 初期設定周り
 git config --global user.name "isucon"
@@ -12,18 +12,17 @@ git config --global user.email "isucon"
 # cloneとか
 git init
 git remote add origin $REPO
-
-
-
+# deploy keys登録
 git pull origin main
 git branch -M main
+```
+
+
+```
 
 # .gitignore編集して、いらないやつをaddしない
 # git add hoge
-
 git commit -m "init"
-
-# access token いるかも
 git push origin main
 
 # nginx設定ファイル持ってくる
@@ -42,6 +41,8 @@ git push origin main
 
 
 # deploy key
+
+https://qiita.com/tamorieeeen/items/c24f8285448b607b12dd
 
 ```
 mkdir ~/.ssh
