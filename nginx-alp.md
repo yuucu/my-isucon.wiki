@@ -24,6 +24,11 @@ sudo install ./alp /usr/local/bin
 /etc/nginx/nginx.conf
 ```
 
+# nginx restart
+
+```
+sudo systemctl restart nginx
+```
 
 # コマンド例
 
