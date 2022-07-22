@@ -67,24 +67,40 @@ explainもしてみる
 コード書く
 
 ```
+/*
+type User struct {
+	ID          int       `db:"id"`
+	AccountName string    `db:"account_name"`
+	Passhash    string    `db:"passhash"`
+	Authority   int       `db:"authority"`
+	DelFlg      int       `db:"del_flg"`
+	CreatedAt   time.Time `db:"created_at"`
+}
+
+type Post struct {
+	ID           int       `db:"id"`
+	UserID       int       `db:"user_id"`
+	Imgdata      []byte    `db:"imgdata"`
+	Body         string    `db:"body"`
+	Mime         string    `db:"mime"`
+	CreatedAt    time.Time `db:"created_at"`
+	CommentCount int
+	Comments     []Comment
+	User         User `db:"user"`
+	CSRFToken    string
+}
+*/
+
 func hoge() (map[int]Post, error) {
 	res := map[int]Post{}
 
-	/*
-		ID           int       `db:"id"`
-		UserID       int       `db:"user_id"`
-		Imgdata      []byte    `db:"imgdata"`
-		Body         string    `db:"body"`
-		Mime         string    `db:"mime"`
-		CreatedAt    time.Time `db:"created_at"`
-	*/
 	q := `
 		select 
 			p.id as id, 
 			u.id as user_id,
-			p.imgdata as imgdata, 
 			p.body as body, 
-			p.mime as mime
+			p.mime as mime,
+			u.account_name as 'user.account_name'
 		from posts as p
 		inner join users as u
 			on p.user_id = u.id
@@ -105,4 +121,5 @@ func hoge() (map[int]Post, error) {
 	}
 	return res, nil
 }
+
 ```
