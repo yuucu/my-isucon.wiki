@@ -39,3 +39,8 @@ https://github.com/yuucu/my-isucon/wiki/nginx
 https://github.com/yuucu/my-isucon/wiki/notify_slack
 
 [ER図抽出](https://github.com/yuucu/my-isucon/wiki/ER%E5%9B%B3%E6%8A%BD%E5%87%BA)
+
+
+# 参考サイトとか
+
+https://github.com/yuucu/my-isucon/wiki/isucon%E5%8F%82%E8%80%83%E3%83%9A%E3%83%BC%E3%82%B8
