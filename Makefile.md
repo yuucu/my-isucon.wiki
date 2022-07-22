@@ -20,8 +20,8 @@ restart_nginx:
 	sudo systemctl restart nginx
 
 alp:
-	cat /var/log/nginx/access.log | alp ltsv --sort avg -r
+	sudo cat /var/log/nginx/access.log | alp ltsv --sort avg -r
 
 mysqldumpslow:
-	mysqldumpslow /var/log/mysql/mysql-slow.log
+	sudo mysqldumpslow -s t -t 10 /var/log/mysql/mysql-slow.log
 ```
