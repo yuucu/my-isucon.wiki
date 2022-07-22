@@ -6,6 +6,11 @@
 mysql --help | grep my.cnf
 ```
 
+こことか
+
+```
+udo vim /etc/mysql/mysql.conf.d/mysqld.cnf
+```
 # slow query設定
 
 ```
