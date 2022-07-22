@@ -30,7 +30,7 @@ https://github.com/yuucu/my-isucon/wiki/mysql-index
 ## N+1
 https://github.com/yuucu/my-isucon/wiki/db-golang-N-1
 
-# bulk insert
+## bulk insert
 https://github.com/yuucu/my-isucon/wiki/golang-bulk-insert
 
 
