@@ -14,3 +14,6 @@ https://github.com/yuucu/my-isucon/wiki/nginx-alp
 https://github.com/yuucu/my-isucon/wiki/mysql-slow-query
 
 https://github.com/yuucu/my-isucon/wiki/mysql-pt-query-digest
+
+# makefile
+
