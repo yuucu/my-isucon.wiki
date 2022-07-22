@@ -14,6 +14,10 @@ sudo mv notify_slack /usr/local/bin/
 `/etc/notify_slack.toml` へ配置
 
 ```
+sudo vim /etc/notify_slack.toml
+```
+
+```
 [slack]
 url = "https://hooks.slack.com/services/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"
 token = ""
