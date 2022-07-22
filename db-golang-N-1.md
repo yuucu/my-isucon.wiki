@@ -46,15 +46,63 @@ https://github.com/tatsujin-web-performance/tatsujin-web-performance/blob/main/c
 
 
 ```
-select p.id, u.id from posts as p
-  inner join users as u
-    on p.user_id = u.id
-    where u.del_flg != 1
-    order by p.created_at desc
-    limit 20
-;
-
+		select 
+			p.id as id, 
+			u.id as user_id,
+			p.imgdata as imgdata, 
+			p.body as body, 
+			p.mime as mime
+		from posts as p
+		inner join users as u
+			on p.user_id = u.id
+			where u.del_flg != 1
+			order by p.created_at desc
+			limit 20
 ```
 
+
+explainもしてみる
+
+
+コード書く
+
 ```
+func hoge() (map[int]Post, error) {
+	res := map[int]Post{}
+
+	/*
+		ID           int       `db:"id"`
+		UserID       int       `db:"user_id"`
+		Imgdata      []byte    `db:"imgdata"`
+		Body         string    `db:"body"`
+		Mime         string    `db:"mime"`
+		CreatedAt    time.Time `db:"created_at"`
+	*/
+	q := `
+		select 
+			p.id as id, 
+			u.id as user_id,
+			p.imgdata as imgdata, 
+			p.body as body, 
+			p.mime as mime
+		from posts as p
+		inner join users as u
+			on p.user_id = u.id
+			where u.del_flg != 1
+			order by p.created_at desc
+			limit 20
+	`
+	list := []Post{}
+	err := db.Select(
+		&list,
+		q,
+	)
+	if err != nil {
+		return nil, err
+	}
+	for _, l := range list {
+		res[l.ID] = l
+	}
+	return res, nil
+}
 ```
