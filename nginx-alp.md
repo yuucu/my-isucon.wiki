@@ -22,14 +22,16 @@ sudo install ./alp /usr/local/bin
 
 
 ```
-sudo rm /var/log/nginx/access.log
-```
-
-```
 /etc/nginx/nginx.conf
 ```
 
 # nginx restart
+
+```
+sudo rm /var/log/nginx/access.log
+```
+
+
 
 ```
 sudo systemctl restart nginx
