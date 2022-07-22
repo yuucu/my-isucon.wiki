@@ -30,6 +30,10 @@ https://github.com/yuucu/my-isucon/wiki/mysql-index
 ## N+1
 https://github.com/yuucu/my-isucon/wiki/db-golang-N-1
 
+# bulk insert
+
+https://github.com/yuucu/isucon11-qualify/compare/e7c39d91fd6de78603de36da0d16e779aa481d77...3f8920ca29a377da893c12c24d6e7ea47917db43
+
 ## 静的ファイルキャッシュ系
 
 https://github.com/yuucu/my-isucon/wiki/nginx
