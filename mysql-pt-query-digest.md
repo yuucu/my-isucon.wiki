@@ -6,6 +6,7 @@ Debian/Ubuntu系
 
 ```
 sudo apt update
+sudo apt install percona-toolkit
 ```
 
 RedHat系
