@@ -5,36 +5,39 @@
 https://github.com/tatsujin-web-performance/tatsujin-web-performance/blob/main/chapter-5/list-14-15/main.go
 
 ```
-func preloadUsersIn(ids []int) (map[int]User, error) {
-	users := map[int]User{}
+func preloadPostsIn(ids []int) (map[int]Post, error) {
+	res := map[int]Post{}
 
 	if len(ids) == 0 {
-		return users, nil
+		return res, nil
 	}
 	// IN句を含むクエリを構築
 	// query: プレースホルダ展開されたクエリ
 	// params: クエリ実行時に渡すパラメータ
+
+	// query := "SELECT * FROM `comments` WHERE `post_id` = ?"
 	query, params, err := sqlx.In(
-		"SELECT * FROM `users` WHERE `id` IN (?)",
+		"SELECT * FROM `comments` WHERE `post_id` IN (?)",
 		ids,
 	)
 	if err != nil {
 		return nil, err
 	}
-	us := []User{}
+	list := []Post{}
 	err = db.Select(
-		&us,
+		&list,
 		query,
 		params...,
 	)
 	if err != nil {
 		return nil, err
 	}
-	for _, u := range us {
-		users[u.ID] = u
+	for _, u := range list {
+		res[u.ID] = u
 	}
-	return users, nil
+	return res, nil
 }
+
 ```
 
 
