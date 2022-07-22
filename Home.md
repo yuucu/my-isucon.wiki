@@ -28,3 +28,4 @@ https://github.com/yuucu/my-isucon/wiki/Makefile
 https://github.com/yuucu/my-isucon/wiki/mysql-index
 
 ## N+1
+https://github.com/yuucu/my-isucon/wiki/db-golang-N-1
