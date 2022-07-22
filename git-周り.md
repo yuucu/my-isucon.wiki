@@ -34,6 +34,11 @@ Host github.com
   User git
 ```
 
+check 
+```
+ssh git@github.com
+```
+
 
 
 # addした後にgitignore入れちゃうスクリプト
