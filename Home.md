@@ -2,27 +2,29 @@
 
 # 流れ
 
-# git周り
+## git周り
 https://github.com/yuucu/my-isucon/wiki/git-%E5%91%A8%E3%82%8A
 
-# nginx (alp)
+## nginx (alp)
 
 https://github.com/yuucu/my-isucon/wiki/nginx-alp
 
-# mysql slow log
+## mysql slow log
 
 https://github.com/yuucu/my-isucon/wiki/mysql-slow-query
 
 https://github.com/yuucu/my-isucon/wiki/mysql-pt-query-digest
 
-# makefile
+## makefile整えていく
 
 https://github.com/yuucu/my-isucon/wiki/Makefile
 
 
-# bench流してみる
+## bench流してみる
 
 
-# index調査
+## index調査
 
 https://github.com/yuucu/my-isucon/wiki/mysql-index
+
+## N+1
