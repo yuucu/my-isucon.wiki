@@ -22,7 +22,7 @@ https://qiita.com/tamorieeeen/items/c24f8285448b607b12dd
 mkdir ~/.ssh
 cd ~/.ssh
 ssh-keygen -t ed25519
-cat id_rsa.pub
+cat id_ed25519.pub
 # => deploy keyに貼り付け、write accessも
 ```
 
