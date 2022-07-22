@@ -65,3 +65,8 @@ func bulkInsertUser(users []User) error {
 	return nil
 }
 ```
+
+
+# ?使うやつ
+
+https://github.com/yuucu/isucon11-qualify/compare/e7c39d91fd6de78603de36da0d16e779aa481d77...3f8920ca29a377da893c12c24d6e7ea47917db43
