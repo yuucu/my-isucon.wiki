@@ -1,1 +1,16 @@
-Welcome to the my-isucon wiki!
+
+
+# 流れ
+
+# git周り
+https://github.com/yuucu/my-isucon/wiki/git-%E5%91%A8%E3%82%8A
+
+# nginx (alp)
+
+https://github.com/yuucu/my-isucon/wiki/nginx-alp
+
+# mysql slow log
+
+https://github.com/yuucu/my-isucon/wiki/mysql-slow-query
+
+https://github.com/yuucu/my-isucon/wiki/mysql-pt-query-digest
