@@ -29,3 +29,28 @@ sudo chmod 755 対象フォルダ
 ```
 
 で解決
+
+
+
+# なかったらアプリケーション側に処理任せるやつ
+
+try_files でいける
+
+```
+
+  location /image/ {
+          root /home/isucon/private_isu/webapp/public/;
+          expires 1d;
+          try_files $uri @app;
+  }
+
+  location @app {
+          internal;
+          proxy_pass http://localhost:8080;
+  }
+```
+
+アプリケーションでは↓のpathに画像を出力していく。
+```
+/home/isucon/private_isu/webapp/public/
+```
