@@ -30,6 +30,9 @@ https://github.com/yuucu/my-isucon/wiki/mysql-index
 ## N+1
 https://github.com/yuucu/my-isucon/wiki/db-golang-N-1
 
+## 静的ファイルキャッシュ系
+
+https://github.com/yuucu/my-isucon/wiki/nginx
 
 # 便利ツール系
 
