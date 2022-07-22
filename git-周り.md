@@ -8,11 +8,13 @@ REPO="https://tmp.git"
 # 初期設定周り
 git config --global user.name "isucon"
 git config --global user.email "isucon"
-git config --global credential.helper 'cache --timeout 72000'
 
 # cloneとか
 git init
 git remote add origin $REPO
+
+
+
 git pull origin main
 git branch -M main
 
@@ -36,4 +38,23 @@ git add mysqld.cnf
 git commit -m "add mysqld.cnf"
 git push origin main
 
+```
+
+
+# deploy key
+
+```
+mkdir ~/.ssh
+cd ~/.ssh
+ssh-keygen -t rsa
+cat id_rsa.pub
+# => deploy keyに貼り付け、write accessも
+```
+
+ssh config
+```
+Host github.com
+  HostName github.com
+  IdentityFile ~/.ssh/id_rsa
+  User git
 ```
