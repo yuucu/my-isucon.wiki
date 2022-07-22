@@ -20,6 +20,11 @@ sudo install ./alp /usr/local/bin
 
 # 設定ファイル場所
 
+
+```
+sudo rm /var/log/nginx/access.log
+```
+
 ```
 /etc/nginx/nginx.conf
 ```
