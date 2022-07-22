@@ -15,8 +15,15 @@ slow_query_log_file = /tmp/slow.log
 long_query_time     = 1
 ```
 
+# restrat 
+```
+sudo systemctl restart mysql
+```
+
+
 # slow queryがなっているかの確認
 
 ```
 show variables like 'slow%';
 ```
+
